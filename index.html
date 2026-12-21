@@ -1,0 +1,2431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B1F3A" />
+  <title>AIMS &amp; DH — Centre of Excellence | BLDE (Deemed to be University)</title>
+  <meta name="description" content="Centre of Excellence in Artificial Intelligence in Medical Science &amp; Digital Health (AIMS &amp; DH), BLDE (Deemed to be University) — Lab overview, facilities, and 14 AI research projects." />
+  <link rel="icon" type="image/png" href="assets/images/logo_aims_dh.png" />
+  <style>
+    :root {
+      --navy: #0B1F3A;
+      --navy-deep: #071529;
+      --navy-soft: #13325C;
+      --cyan: #0EA5E9;
+      --teal: #0E8C88;
+      --teal-soft: #EBF7F6;
+      --magenta: #9D174D;
+      --gold: #C99A3B;
+      --gold-light: #F3CF6A;
+      --ink: #0F172A;
+      --muted: #475569;
+      --line: #E2E8F0;
+      --bg: #F4F7FB;
+      --card: #FFFFFF;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(11, 31, 58, 0.08);
+      --shadow-lg: 0 18px 46px rgba(11, 31, 58, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1160px, 100% - 32px);
+      margin: 0 auto;
+    }
+
+    /* Top Sticky Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 21, 41, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 60px;
+      padding: 6px 0;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      min-width: 0;
+    }
+
+    .brand-mini-logos {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .brand-mini img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: #fff;
+      padding: 2px;
+    }
+
+    .brand-mini-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-mini-text strong {
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-mini-text span {
+      font-size: 0.68rem;
+      color: #93C5FD;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-links a {
+      color: #E2E8F0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(14, 165, 233, 0.22);
+      color: #fff;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 86% 14%, rgba(14, 165, 233, 0.28) 0%, transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(157, 23, 77, 0.26) 0%, transparent 46%),
+        linear-gradient(140deg, #071529 0%, #0B1F3A 52%, #13325C 100%);
+      color: #fff;
+      padding: 36px 0 46px;
+    }
+
+    .hero-stripe {
+      position: absolute;
+      top: 0;
+      right: -40px;
+      width: 240px;
+      height: 100%;
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.22), rgba(14, 140, 136, 0.06));
+      transform: skewX(-18deg);
+      pointer-events: none;
+    }
+
+    .hero-stripe-2 {
+      position: absolute;
+      top: 0;
+      right: 120px;
+      width: 32px;
+      height: 100%;
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.28), transparent);
+      transform: skewX(-18deg);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .dual-logo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 8px 18px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      margin-bottom: 18px;
+    }
+
+    .dual-logo-pill img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .logo-divider {
+      width: 1px;
+      height: 30px;
+      background: #CBD5E1;
+    }
+
+    .uni-tag {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7DD3FC;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .naac-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      background: rgba(201, 154, 59, 0.14);
+      border: 1px solid rgba(243, 207, 106, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 .accent-text {
+      background: linear-gradient(90deg, #7DD3FC, #F3CF6A);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-quote {
+      font-size: 1.05rem;
+      font-style: italic;
+      color: #E0F2FE;
+      margin-bottom: 10px;
+      max-width: 60ch;
+    }
+
+    .hero-lead {
+      font-size: 0.94rem;
+      color: #CBD5E1;
+      max-width: 62ch;
+      margin-bottom: 18px;
+    }
+
+    .pillar-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #BAE6FD;
+      margin-bottom: 22px;
+    }
+
+    .pillar-strip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pillar-strip span:not(:last-child)::after {
+      content: "•";
+      color: var(--gold-light);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0EA5E9, #0E8C88);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.35);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #C99A3B, #E0B454);
+      color: #0B1F3A;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-outline-dark {
+      background: #fff;
+      color: var(--navy);
+      border-color: var(--line);
+    }
+
+    .btn-outline-dark:hover {
+      border-color: var(--cyan);
+      color: #0369A1;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 18px 16px;
+      backdrop-filter: blur(8px);
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1.55rem;
+      line-height: 1.1;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .stat-card span {
+      display: block;
+      font-size: 0.8rem;
+      color: #E2E8F0;
+      font-weight: 600;
+    }
+
+    .stat-card small {
+      display: block;
+      font-size: 0.7rem;
+      color: #93C5FD;
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    section {
+      padding: 52px 0;
+    }
+
+    .section-head {
+      margin-bottom: 26px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+      color: var(--navy);
+      line-height: 1.18;
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 68ch;
+      font-size: 0.96rem;
+    }
+
+    /* About / Intro */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .quote-banner {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-left: 4px solid var(--magenta);
+      background: #FDF2F8;
+      border-radius: 0 12px 12px 0;
+      color: #831843;
+      font-size: 0.92rem;
+      font-weight: 600;
+      font-style: italic;
+    }
+
+    .ethics-box {
+      margin-top: 16px;
+      background: var(--teal-soft);
+      border: 1px solid #BCE5E2;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .ethics-box h4 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .ethics-box p {
+      font-size: 0.83rem;
+      color: #1E4E4C;
+    }
+
+    .focus-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .focus-item {
+      display: flex;
+      gap: 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px 16px;
+      box-shadow: 0 4px 14px rgba(11, 31, 58, 0.04);
+    }
+
+    .icon-chip {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0B1F3A, #0E8C88);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .focus-item h3 {
+      font-size: 0.96rem;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+
+    .focus-item p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #EFF6FF;
+      color: var(--navy-soft);
+      border: 1px solid #DBEAFE;
+    }
+
+    .pill.dark {
+      background: var(--navy);
+      color: #E0F2FE;
+      border-color: var(--navy);
+    }
+
+    /* Facilities Band */
+    .facilities-section {
+      background: #fff;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .zones-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .zone-card {
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .zone-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+
+    .zone-card.z1::before { background: var(--navy); }
+    .zone-card.z2::before { background: var(--teal); }
+    .zone-card.z3::before { background: var(--gold); }
+
+    .zone-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .zone-card.z1 .zone-tag { color: var(--navy); }
+    .zone-card.z3 .zone-tag { color: #9A6E14; }
+
+    .zone-card h3 {
+      font-size: 1.04rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .zone-card h3 em {
+      font-style: normal;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    .zone-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .flow-card {
+      background: linear-gradient(135deg, #F8FAFC, #EFF6FF);
+      border: 1px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 26px;
+      overflow-x: auto;
+    }
+
+    .flow-card svg {
+      width: 100%;
+      min-width: 560px;
+      height: auto;
+      display: block;
+    }
+
+    .infra-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .infra-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .infra-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .infra-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--navy);
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .infra-icon.teal { background: var(--teal); }
+    .infra-icon.gold { background: var(--gold); color: var(--navy); }
+
+    .infra-head h3 {
+      font-size: 1rem;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .infra-head span {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .infra-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .infra-list li {
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .infra-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+    }
+
+    .infra-list strong {
+      color: var(--ink);
+    }
+
+    .tool-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 10px 0 12px;
+    }
+
+    .tool-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: #F1F5F9;
+      color: var(--navy);
+      border: 1px solid #CBD5E1;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .footnote {
+      font-size: 0.72rem;
+      color: #64748B;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .outcomes-band {
+      background: linear-gradient(135deg, var(--navy-deep), var(--navy-soft));
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .outcomes-band h3 {
+      font-size: 1.02rem;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .outcomes-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+
+    .outcome-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .outcome-box strong {
+      display: block;
+      font-size: 0.88rem;
+      color: #fff;
+    }
+
+    .outcome-box span {
+      font-size: 0.7rem;
+      color: #BAE6FD;
+    }
+
+    /* Projects Portfolio */
+    .portfolio-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      border: 1px solid #CBD5E1;
+      background: #fff;
+      color: var(--navy);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--cyan);
+      color: #0369A1;
+    }
+
+    .chip-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+      max-width: 320px;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border-radius: 999px;
+      border: 1px solid #CBD5E1;
+      background: #fff;
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.16);
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748B;
+      pointer-events: none;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .proj-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .proj-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+      border-color: #93C5FD;
+    }
+
+    .proj-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #0F172A;
+      overflow: hidden;
+    }
+
+    .proj-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .proj-card:hover .proj-media img {
+      transform: scale(1.04);
+    }
+
+    .proj-num {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(7, 21, 41, 0.85);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .status-pill {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--navy);
+    }
+
+    .status-pill.completed {
+      background: #059669;
+      color: #fff;
+    }
+
+    .status-pill.icmr {
+      background: #9D174D;
+      color: #fff;
+    }
+
+    .status-pill.innovation {
+      background: #0284C7;
+      color: #fff;
+    }
+
+    .proj-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .proj-meta {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 5px;
+    }
+
+    .proj-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.28;
+      margin-bottom: 6px;
+    }
+
+    .proj-tagline {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .proj-foot {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid #F1F5F9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+    }
+
+    .modality-tag {
+      background: #F1F5F9;
+      color: #334155;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      max-width: 68%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .view-link {
+      font-weight: 800;
+      color: #0369A1;
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 38px 16px;
+      background: #fff;
+      border: 1px dashed #CBD5E1;
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    /* Downloads & Media Hub */
+    .downloads-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .dl-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .dl-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--navy), var(--teal));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dl-icon.magenta {
+      background: linear-gradient(135deg, #831843, #0B1F3A);
+    }
+
+    .dl-card h3 {
+      font-size: 1.04rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .dl-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .dl-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .media-box {
+      margin-top: 20px;
+      background: linear-gradient(135deg, #071529, #13325C);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .media-box h3 {
+      font-size: 1.12rem;
+      margin-bottom: 6px;
+      color: var(--gold-light);
+    }
+
+    .media-box p {
+      font-size: 0.88rem;
+      color: #CBD5E1;
+      margin-bottom: 14px;
+    }
+
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      color: #BAE6FD;
+      font-size: 0.84rem;
+    }
+
+    .video-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy-deep);
+      color: #E2E8F0;
+      padding: 40px 0 26px;
+      border-top: 3px solid var(--gold);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .footer-brand img {
+      width: 44px;
+      height: 44px;
+      background: #fff;
+      border-radius: 50%;
+      padding: 3px;
+      object-fit: contain;
+    }
+
+    .footer-grid h3 {
+      font-size: 1rem;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .footer-grid p, .footer-grid a {
+      font-size: 0.86rem;
+      color: #CBD5E1;
+      line-height: 1.6;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .contact-row svg {
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: #7DD3FC;
+    }
+
+    .footer-bottom {
+      padding-top: 18px;
+      font-size: 0.78rem;
+      color: #94A3B8;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(7, 21, 41, 0.74);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      width: min(760px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
+      position: relative;
+      animation: popIn 0.2s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: translateY(12px) scale(0.98); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 5;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(7, 21, 41, 0.84);
+      color: #fff;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-hero {
+      aspect-ratio: 16 / 9;
+      background: #0F172A;
+      overflow: hidden;
+    }
+
+    .modal-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-body {
+      padding: 22px 24px 24px;
+    }
+
+    .modal-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .modal-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #EFF6FF;
+      color: var(--navy);
+    }
+
+    .modal-body h2 {
+      font-size: 1.28rem;
+      color: var(--navy);
+      line-height: 1.28;
+      margin-bottom: 8px;
+    }
+
+    .modal-tagline {
+      font-size: 0.94rem;
+      color: #0E8C88;
+      font-weight: 600;
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .step-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .step-box small {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 3px;
+    }
+
+    .step-box strong {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .step-box p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .modal-impact {
+      background: var(--teal-soft);
+      border: 1px solid #BCE5E2;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .modal-impact h4 {
+      font-size: 0.84rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .modal-impact ul {
+      padding-left: 18px;
+      font-size: 0.84rem;
+      color: #1E4E4C;
+    }
+
+    .modal-impact li {
+      margin-bottom: 4px;
+    }
+
+    .modal-why {
+      background: #F8FAFC;
+      border-left: 4px solid var(--gold);
+      padding: 12px 14px;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .modal-why strong {
+      color: var(--navy);
+    }
+
+    .modal-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid, .about-grid, .media-box, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .zones-grid, .infra-grid, .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .outcomes-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .downloads-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .brand-mini-text span {
+        display: none;
+      }
+      .zones-grid, .infra-grid, .projects-grid, .steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .outcomes-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero {
+        padding: 26px 0 36px;
+      }
+      .dual-logo-pill img {
+        height: 36px;
+      }
+      .dl-card {
+        flex-direction: column;
+      }
+      .modal-body {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand-mini">
+        <div class="brand-mini-logos">
+          <img src="assets/images/logo_blde.png" alt="BLDE (DU)" />
+          <img src="assets/images/logo_aims_dh.png" alt="AIMS &amp; DH" />
+        </div>
+        <div class="brand-mini-text">
+          <strong>AIMS &amp; DH</strong>
+          <span>BLDE (Deemed to be University)</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#facilities">Facilities</a>
+        <a href="#projects">Projects</a>
+        <a href="#downloads">Brochure &amp; Media</a>
+        <a href="#contact">Visit</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="top">
+    <section class="hero">
+      <div class="hero-stripe" aria-hidden="true"></div>
+      <div class="hero-stripe-2" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div>
+          <div class="dual-logo-pill">
+            <img src="assets/images/logo_blde.png" alt="BLDE (Deemed to be University) Logo" />
+            <span class="logo-divider" aria-hidden="true"></span>
+            <img src="assets/images/logo_aims_dh.png" alt="AIMS &amp; DH Logo" />
+          </div>
+          <div class="uni-tag">BLDE (Deemed to be University)</div>
+          <div class="naac-badge">Accredited with 'A' Grade by NAAC (Cycle-2) · u/s 3 of UGC Act, 1956</div>
+          <h1>
+            Centre of Excellence<br />
+            <span class="accent-text">AI in Medical Science &amp; Digital Health</span>
+          </h1>
+          <p class="hero-quote">“Where Data Becomes Intelligence and Ideas Become Innovations”</p>
+          <p class="hero-lead">
+            A shared university-level AI development, prototyping, and training facility uniting clinicians, researchers, and engineers to translate real healthcare challenges into validated AI models and working prototypes.
+          </p>
+          <div class="pillar-strip">
+            <span>Think</span><span>Innovate</span><span>Develop</span><span>Transform</span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              Explore 14 Projects
+            </a>
+            <a class="btn btn-gold" href="assets/docs/AIMS-DH-Brochure.pdf" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Brochure PDF
+            </a>
+            <a class="btn btn-ghost" href="#facilities">Facilities &amp; Lab</a>
+          </div>
+        </div>
+
+        <div class="hero-stats" aria-label="Centre Highlights">
+          <div class="stat-card">
+            <strong>14</strong>
+            <span>AI Projects</span>
+            <small>Active, ICMR Applied &amp; Completed</small>
+          </div>
+          <div class="stat-card">
+            <strong>2× GPU</strong>
+            <span>AI Workstations</span>
+            <small>RTX 3090 Ti &amp; 5090 Ti</small>
+          </div>
+          <div class="stat-card">
+            <strong>3 Zones</strong>
+            <span>Integrated Lab</span>
+            <small>Data · Brain · Training</small>
+          </div>
+          <div class="stat-card">
+            <strong>3D Lab</strong>
+            <span>Print &amp; Scan</span>
+            <small>FDM, Resin &amp; 3D Scanner</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Introduction / About -->
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">About the Centre</span>
+          <h2>A Shared AI Hub for Medical Innovation</h2>
+          <p>
+            Operating under BLDE (DU)'s research and innovation ecosystem, AIMS &amp; DH brings together medicine, dentistry, nursing, allied health, engineering, data science, and public health under one roof.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="card">
+            <h3 style="font-size:1.1rem;color:var(--navy);margin-bottom:8px;">From Clinical Insight to Practical Impact</h3>
+            <p style="font-size:0.9rem;color:var(--muted);">
+              Faculty, postgraduate scholars, students, and researchers can walk in with a clinical observation, research question, or device concept. The Centre guides teams end-to-end—from ethically governed dataset preparation and model training to hardware prototyping, clinical validation, and translational IP.
+            </p>
+            <div class="quote-banner">
+              “More than a computing facility, AIMS &amp; DH is a shared institutional ecosystem turning clinical insight and research ideas into practical AI solutions.”
+            </div>
+            <div class="ethics-box">
+              <h4>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Responsible Medical AI Commitment
+              </h4>
+              <p>
+                All health-data projects prioritize patient privacy, de-identification, human-in-the-loop validation, and alignment with Institutional Ethics Committee (IEC) approvals and national biomedical AI guidelines.
+              </p>
+            </div>
+            <h4 style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-top:16px;">Core Guiding Principles</h4>
+            <div class="pill-row" style="margin-top:8px;">
+              <span class="pill dark">Problem-First</span>
+              <span class="pill dark">Ethics-Aligned</span>
+              <span class="pill dark">Human-in-the-Loop</span>
+              <span class="pill dark">Reproducible</span>
+              <span class="pill dark">Interdisciplinary</span>
+              <span class="pill dark">Translation-Focused</span>
+            </div>
+          </div>
+
+          <div class="focus-grid">
+            <div class="focus-item">
+              <div class="icon-chip">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 0-4 4v1a3 3 0 0 0-2 5 3 3 0 0 0 2 5v1a4 4 0 0 0 8 0v-1a3 3 0 0 0 2-5 3 3 0 0 0-2-5V6a4 4 0 0 0-4-4z"/><path d="M12 2v20"/></svg>
+              </div>
+              <div>
+                <h3>Clinical &amp; Diagnostic AI</h3>
+                <p>Computer vision, medical imaging, pathology support, and predictive analytics grounded in real hospital workflows.</p>
+              </div>
+            </div>
+            <div class="focus-item">
+              <div class="icon-chip">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <div>
+                <h3>Digital Health &amp; Rural Care</h3>
+                <p>Scalable eHealth, mHealth, and public health tools tailored for regional and underserved communities.</p>
+              </div>
+            </div>
+            <div class="focus-item">
+              <div class="icon-chip">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </div>
+              <div>
+                <h3>Medical Education &amp; AI Literacy</h3>
+                <p>Structured training, CMEs, and hands-on mentorship building data-science fluency across healthcare disciplines.</p>
+              </div>
+            </div>
+            <div class="focus-item">
+              <div class="icon-chip">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg>
+              </div>
+              <div>
+                <h3>Smart Devices &amp; Rapid Prototyping</h3>
+                <p>Bridging algorithms with hardware—anatomical models, testing phantoms, and point-of-care device enclosures.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Facilities & Lab Architecture -->
+    <section id="facilities" class="facilities-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Facilities &amp; Infrastructure</span>
+          <h2>Three Integrated Zones &amp; Purpose-Built AI Stack</h2>
+          <p>
+            Everything required to take a healthcare idea from raw clinical data to a validated AI model, software tool, or physical medical prototype.
+          </p>
+        </div>
+
+        <div class="zones-grid">
+          <article class="zone-card z1">
+            <span class="zone-tag">Zone 01</span>
+            <h3>AI Development Zone <em>(The Brain)</em></h3>
+            <p>Core computational hub for deep learning, computer vision, generative AI workflows, model evaluation, benchmarking, and software engineering.</p>
+            <div class="pill-row">
+              <span class="pill">Model Training</span>
+              <span class="pill">Validation</span>
+              <span class="pill">LLM &amp; CV Pipelines</span>
+            </div>
+          </article>
+          <article class="zone-card z2">
+            <span class="zone-tag">Zone 02</span>
+            <h3>Data Processing Zone</h3>
+            <p>Dedicated environment for structured dataset curation, medical image annotation, de-identification, preprocessing, and rigorous quality assurance.</p>
+            <div class="pill-row">
+              <span class="pill">De-Identification</span>
+              <span class="pill">Annotation</span>
+              <span class="pill">Dataset QA</span>
+            </div>
+          </article>
+          <article class="zone-card z3">
+            <span class="zone-tag">Zone 03</span>
+            <h3>Training &amp; Collaboration Zone</h3>
+            <p>Interactive space for hands-on workshops, interdisciplinary co-design, faculty mentorship, milestone reviews, and project demonstrations.</p>
+            <div class="pill-row">
+              <span class="pill">Workshops</span>
+              <span class="pill">Mentorship</span>
+              <span class="pill">Co-Design</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Architecture Flow Diagram -->
+        <div class="flow-card" aria-label="Integrated Zone Flow Diagram">
+          <svg viewBox="0 0 640 86" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="12" width="132" height="62" rx="10" fill="#EBF7F6" stroke="#0E8C88" stroke-width="2"/>
+            <text x="72" y="38" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="800" fill="#0B1F3A">CLINICAL</text>
+            <text x="72" y="56" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" fill="#0E8C88" font-weight="600">Problem &amp; Data</text>
+
+            <path d="M144 43 H166" stroke="#C99A3B" stroke-width="3"/>
+            <polygon points="166,37 176,43 166,49" fill="#C99A3B"/>
+
+            <rect x="180" y="12" width="126" height="62" rx="10" fill="#0E8C88"/>
+            <text x="243" y="38" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="800" fill="#FFFFFF">DATA ZONE</text>
+            <text x="243" y="56" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" fill="#E0F7F5">Curate &amp; Label</text>
+
+            <path d="M312 43 H334" stroke="#C99A3B" stroke-width="3"/>
+            <polygon points="334,37 344,43 334,49" fill="#C99A3B"/>
+
+            <rect x="348" y="12" width="126" height="62" rx="10" fill="#0B1F3A"/>
+            <text x="411" y="38" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="800" fill="#F3CF6A">THE BRAIN</text>
+            <text x="411" y="56" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" fill="#DCE7F2">Train &amp; Validate</text>
+
+            <path d="M480 43 H502" stroke="#C99A3B" stroke-width="3"/>
+            <polygon points="502,37 512,43 502,49" fill="#C99A3B"/>
+
+            <rect x="516" y="12" width="118" height="62" rx="10" fill="#FBF6EA" stroke="#C99A3B" stroke-width="2"/>
+            <text x="575" y="38" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="800" fill="#0B1F3A">IMPACT</text>
+            <text x="575" y="56" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" fill="#8A6417" font-weight="600">Prototype &amp; IP</text>
+          </svg>
+        </div>
+
+        <div class="infra-grid">
+          <article class="infra-card">
+            <div class="infra-head">
+              <div class="infra-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              </div>
+              <div>
+                <h3>AI Computing Systems</h3>
+                <span>Primary Compute &amp; Workstations</span>
+              </div>
+            </div>
+            <ul class="infra-list">
+              <li><strong>RTX 3090 Ti &amp; RTX 5090 Ti GPU Workstations:</strong> High-performance systems for deep learning, model training, computer vision, and AI research.</li>
+              <li><strong>Supporting Desktops &amp; Mac Systems:</strong> Data processing, annotation, dataset preparation, analytics, testing, and development workflows.</li>
+              <li><strong>Cloud Computing &amp; Technical Support:</strong> Scalable cloud platforms backed by end-to-end technical support and project guidance.</li>
+            </ul>
+          </article>
+
+          <article class="infra-card">
+            <div class="infra-head">
+              <div class="infra-icon teal">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18h12M6 22h12M12 2v8M8 6l4 4 4-4M4 14h16v4H4z"/></svg>
+              </div>
+              <div>
+                <h3>3D Printing &amp; Prototyping</h3>
+                <span>Digital-to-Physical Fabrication</span>
+              </div>
+            </div>
+            <ul class="infra-list">
+              <li><strong>FDM 3D Printers:</strong> Rapid functional enclosures, structural mounts, and iterative medical device housings.</li>
+              <li><strong>Resin 3D Printers:</strong> High-precision anatomical models, fine diagnostic components, and testing phantoms.</li>
+              <li><strong>3D Scanner &amp; Prototyping Tools:</strong> Digitizing physical objects and anatomical forms for CAD/AI workflows and validation.</li>
+            </ul>
+          </article>
+
+          <article class="infra-card">
+            <div class="infra-head">
+              <div class="infra-icon gold">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <div>
+                <h3>AI Software &amp; Digital Stack</h3>
+                <span>Development, Data &amp; Design</span>
+              </div>
+            </div>
+            <p style="font-size:0.84rem;color:var(--muted);">Modern AI, annotation, version-control, and visualization platforms enabling fast, reproducible experimentation:</p>
+            <div class="tool-pills">
+              <span class="tool-pill">ChatGPT / LLMs</span>
+              <span class="tool-pill">Roboflow (CV)</span>
+              <span class="tool-pill">GitHub</span>
+              <span class="tool-pill">Cloud Compute</span>
+              <span class="tool-pill">Canva &amp; Design</span>
+              <span class="tool-pill">Python / ML Stack</span>
+            </div>
+            <div class="footnote">* Tool access is provided subject to available institutional licences.</div>
+          </article>
+        </div>
+
+        <div class="outcomes-band">
+          <h3>Target Research &amp; Translational Outcomes</h3>
+          <div class="outcomes-grid">
+            <div class="outcome-box"><strong>Publications</strong><span>Peer-Reviewed AI</span></div>
+            <div class="outcome-box"><strong>Patents &amp; IP</strong><span>Protectable Tech</span></div>
+            <div class="outcome-box"><strong>Grants</strong><span>Extramural Funds</span></div>
+            <div class="outcome-box"><strong>Prototypes</strong><span>Hardware &amp; Apps</span></div>
+            <div class="outcome-box"><strong>Startups</strong><span>Venture Spinouts</span></div>
+            <div class="outcome-box"><strong>Talent</strong><span>AI-Ready Clinicians</span></div>
+          </div>
+          <div class="pill-row" style="justify-content:center;margin-top:16px;">
+            <span class="pill" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.22);color:#fff;">Medicine</span>
+            <span class="pill" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.22);color:#fff;">Dentistry</span>
+            <span class="pill" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.22);color:#fff;">Nursing</span>
+            <span class="pill" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.22);color:#fff;">Allied Health</span>
+            <span class="pill" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.22);color:#fff;">Engineering</span>
+            <span class="pill" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.22);color:#fff;">Data Science</span>
+            <span class="pill" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.22);color:#fff;">Public Health</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Current Projects Portfolio -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Project Portfolio</span>
+          <h2>Current &amp; Completed AI Research Projects</h2>
+          <p>
+            Explore 14 interdisciplinary healthcare AI initiatives spanning pediatrics, radiology, pathology, obstetrics, dermatology, critical care, and community oncology. Tap any project to view its workflow and clinical impact.
+          </p>
+        </div>
+
+        <div class="portfolio-toolbar">
+          <div class="filter-chips" id="filterChips" role="tablist" aria-label="Filter projects by status"></div>
+          <div class="search-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="projectSearch" placeholder="Search domain, modality, title..." aria-label="Search projects" />
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Downloads & Media -->
+    <section id="downloads" class="facilities-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Brochure, Portfolio &amp; Media</span>
+          <h2>Take AIMS &amp; DH With You</h2>
+          <p>Download the official print brochure and complete AI projects portfolio PDF, or watch the Centre's showcase highlights.</p>
+        </div>
+
+        <div class="downloads-grid">
+          <article class="dl-card">
+            <div class="dl-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
+            </div>
+            <div>
+              <h3>Official Lab Brochure (PDF)</h3>
+              <p>Complete tri-fold brochure covering vision, 3 functional zones, GPU compute, 3D printing &amp; prototyping lab, AI software stack, and contact details (2.3 MB).</p>
+              <div class="dl-actions">
+                <a class="btn btn-primary" href="assets/docs/AIMS-DH-Brochure.pdf" target="_blank" rel="noopener">Open Brochure</a>
+                <a class="btn btn-outline-dark" href="assets/docs/AIMS-DH-Brochure.pdf" download>Download PDF</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="dl-card">
+            <div class="dl-icon magenta">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <div>
+              <h3>AI Projects Portfolio — Complete (PDF)</h3>
+              <p>Full visual booklet showcasing all 14 active, ICMR-applied, clinical innovation, and completed AI research projects with step-by-step workflows (10.9 MB).</p>
+              <div class="dl-actions">
+                <a class="btn btn-primary" href="assets/docs/AIMS-DH-Projects-Portfolio.pdf" target="_blank" rel="noopener">Open Portfolio</a>
+                <a class="btn btn-outline-dark" href="assets/docs/AIMS-DH-Projects-Portfolio.pdf" download>Download PDF</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="media-box" id="mediaBox">
+          <div>
+            <h3>Lab Inauguration Video &amp; Photo Gallery</h3>
+            <p>
+              Discover the lab setup, GPU &amp; 3D prototyping infrastructure, and highlights from the AIMS &amp; DH Centre of Excellence inauguration at BLDE (Deemed to be University).
+            </p>
+            <div class="hero-actions" id="mediaActions">
+              <a class="btn btn-gold" href="#projects">Browse Project Visuals</a>
+            </div>
+          </div>
+          <div class="video-frame" id="videoFrame">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="margin-bottom:8px;opacity:0.85;"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            <strong>Inauguration Promo Video</strong>
+            <span style="opacity:0.8;margin-top:4px;">Video &amp; event gallery link will appear here once published.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer / Contact -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/images/logo_blde.png" alt="BLDE Logo" />
+            <img src="assets/images/logo_aims_dh.png" alt="AIMS &amp; DH Logo" />
+            <div>
+              <strong style="display:block;font-size:1rem;color:#fff;">AIMS &amp; DH · BLDE (DU)</strong>
+              <span style="font-size:0.78rem;color:#93C5FD;">Centre of Excellence</span>
+            </div>
+          </div>
+          <p>
+            Have a healthcare problem worth solving? Walk in with a clinical observation, research question, or device concept—we help you turn it into a validated AI model or working prototype.
+          </p>
+        </div>
+
+        <div>
+          <h3>Visit &amp; Connect</h3>
+          <div class="contact-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <p>2nd Floor, Skill Lab, Smt. Bangaramma Sajjan Campus,<br />B. M. Patil Road (Sholapur Road), Vijayapura – 586103, Karnataka, India</p>
+          </div>
+          <div class="contact-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <a href="mailto:iic@bldedu.ac.in">iic@bldedu.ac.in</a>
+          </div>
+          <div class="contact-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <a href="tel:+918352262770">+91 8352-262770 (Ext: 2261)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 AIMS &amp; DH Centre of Excellence · BLDE (Deemed to be University)</span>
+        <span>Think • Innovate • Develop • Transform</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal" id="modalContent">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">×</button>
+      <div class="modal-hero">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <div class="modal-body">
+        <div class="modal-badges" id="modalBadges"></div>
+        <h2 id="modalTitle"></h2>
+        <p class="modal-tagline" id="modalTagline"></p>
+        <div class="steps-grid" id="modalSteps"></div>
+        <div class="modal-impact">
+          <h4>Key Clinical &amp; Translational Impact</h4>
+          <ul id="modalImpact"></ul>
+        </div>
+        <div class="modal-why" id="modalWhy"></div>
+        <div class="modal-nav">
+          <button class="btn btn-outline-dark" id="prevProjBtn" type="button">← Previous</button>
+          <button class="btn btn-primary" id="nextProjBtn" type="button">Next Project →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // EASY 1-LINE MEDIA CONFIG (Paste YouTube embed or Google Drive URL anytime)
+    // =========================================================================
+    const MEDIA_CONFIG = {
+      // Example: "https://www.youtube.com/embed/YOUR_VIDEO_ID"
+      promoVideoEmbedUrl: "",
+      // Example: "https://drive.google.com/drive/folders/YOUR_FOLDER_ID"
+      photosAlbumUrl: ""
+    };
+
+    const PROJECTS = [
+  {
+    "num": 1,
+    "title": "Cry Insight: AI-Based Infant Cry Classification Model",
+    "pi": "Paediatric PG",
+    "status": "Research Study",
+    "domain": "Pediatrics & Acoustic AI",
+    "accent": "#0E8A9E",
+    "image": "assets/images/project_01.jpg",
+    "modality": "Infant Cry Audio",
+    "tagline": "Listening beyond words—helping clinicians interpret what newborns cannot yet express.",
+    "step1": {
+      "title": "Cry Audio Capture",
+      "desc": "Non-invasive recording of infant cry acoustics in calm bedside settings."
+    },
+    "step2": {
+      "title": "Deep Audio AI Prism",
+      "desc": "Spectral and harmonic pattern analysis extracts subtle acoustic signatures."
+    },
+    "step3": {
+      "title": "Caregiver Triage Cue",
+      "desc": "Flags distinct cry patterns to support timely paediatric evaluation."
+    },
+    "impact": [
+      "Completely non-invasive, zero-contact supportive screening",
+      "Aids early recognition of distress or discomfort in newborns",
+      "Empowers nurses, residents, and parents with objective cues"
+    ],
+    "why": "Infants communicate exclusively through crying. AI acoustic analysis offers an objective, gentle second ear to help paediatric teams respond faster."
+  },
+  {
+    "num": 2,
+    "title": "Comparative Study of Artificial Intelligence-Based Prediction Model and Gestosis Score for Early Prediction of Preeclampsia Using First Trimester Clinical Parameters",
+    "pi": "OBG PG",
+    "status": "Research Study",
+    "domain": "Obstetrics & Predictive AI",
+    "accent": "#B45C73",
+    "image": "assets/images/project_02.jpg",
+    "modality": "1st-Trimester Clinical Data",
+    "tagline": "Safeguarding two lives early—comparing AI prediction with established Gestosis scoring.",
+    "step1": {
+      "title": "1st-Trimester Profile",
+      "desc": "Routine maternal history, blood pressure, and baseline clinical parameters."
+    },
+    "step2": {
+      "title": "AI vs. Gestosis Score",
+      "desc": "Head-to-head comparison of machine learning risk modeling and clinical score."
+    },
+    "step3": {
+      "title": "Early Preventive Care",
+      "desc": "Enables timely antenatal monitoring and risk-stratified maternal follow-up."
+    },
+    "impact": [
+      "Uses already-routine first-trimester clinical parameters",
+      "Benchmarks AI directly against the trusted Gestosis Score",
+      "Supports proactive maternal and fetal health protection"
+    ],
+    "why": "Early risk identification gives obstetricians a crucial window to monitor blood pressure closely and intervene before complications develop."
+  },
+  {
+    "num": 3,
+    "title": "AI-Assisted Automated Classification of Bone Density Using Vertebral Trabecular Attenuation on Routine CT Scans",
+    "pi": "Radiology PG",
+    "status": "Research Study",
+    "domain": "Musculoskeletal Radiology",
+    "accent": "#0B768C",
+    "image": "assets/images/project_03.jpg",
+    "modality": "Routine CT Imaging",
+    "tagline": "Turning every routine CT scan into an opportunistic window on hidden bone strength.",
+    "step1": {
+      "title": "Routine CT Volume",
+      "desc": "Existing chest or abdominal CT scans acquired for unrelated indications."
+    },
+    "step2": {
+      "title": "Trabecular AI Analysis",
+      "desc": "Automated vertebral ROI sampling quantifies trabecular attenuation (HU)."
+    },
+    "step3": {
+      "title": "Bone Density Category",
+      "desc": "Flags possible osteopenia or osteoporosis without extra radiation."
+    },
+    "impact": [
+      "Zero additional scan time, cost, or radiation exposure",
+      "Reveals silent bone loss before fragility fractures occur",
+      "Supports preventive referrals for high-risk older adults"
+    ],
+    "why": "Osteoporosis often stays invisible until a fracture happens. Automated opportunistic screening maximizes the value of CT scans patients already undergo."
+  },
+  {
+    "num": 4,
+    "title": "AI-Based Quantification of Hepatic Steatosis on Routine CT: Assessment of Prevalence and Metabolic Risk Factors as a Screening Tool",
+    "pi": "Radiology PG",
+    "status": "Research Study",
+    "domain": "Abdominal Radiology & Preventive Health",
+    "accent": "#1B857B",
+    "image": "assets/images/project_04.jpg",
+    "modality": "Routine CT Imaging",
+    "tagline": "Quantifying silent fatty liver burden early to guide metabolic wellness and prevention.",
+    "step1": {
+      "title": "Routine CT Slice",
+      "desc": "Standard CT scans reused without requiring separate screening appointments."
+    },
+    "step2": {
+      "title": "AI Fat Quantification",
+      "desc": "Automated hepatic parenchyma attenuation mapping measures steatosis grade."
+    },
+    "step3": {
+      "title": "Metabolic Risk Profile",
+      "desc": "Links liver fat prevalence with cardiometabolic risk indicators."
+    },
+    "impact": [
+      "Standardizes quantitative assessment instead of visual estimation",
+      "Uncovers silent metabolic liver disease during routine imaging",
+      "Guides timely lifestyle and preventive healthcare counselling"
+    ],
+    "why": "Fatty liver disease frequently progresses quietly alongside diabetes and heart risk. Opportunistic AI quantification helps catch it when it is most reversible."
+  },
+  {
+    "num": 5,
+    "title": "Assessing the Efficacy of Artificial Intelligence-Assisted Cytology in Detecting Cervical Intraepithelial Neoplasia and Invasive Cervical Cancer",
+    "pi": "Pathology PG",
+    "status": "Research Study",
+    "domain": "Cytopathology & Women's Health",
+    "accent": "#3B5B92",
+    "image": "assets/images/project_05.jpg",
+    "modality": "Digital Cytology Slides",
+    "tagline": "Sharper screening focus—empowering pathologists to detect precancerous changes earlier.",
+    "step1": {
+      "title": "Digital Cytology Slide",
+      "desc": "Digitized cervical smear microscopy capturing thousands of individual cells."
+    },
+    "step2": {
+      "title": "AI Cell-Level Review",
+      "desc": "Highlights atypical nuclei and suspicious cellular clusters for inspection."
+    },
+    "step3": {
+      "title": "Pathologist Verification",
+      "desc": "Supports faster, more consistent CIN and cancer screening workflows."
+    },
+    "impact": [
+      "Reduces screening fatigue across high-volume smear workloads",
+      "Highlights subtle cellular abnormalities for expert confirmation",
+      "Advances accessible preventive cervical cancer screening"
+    ],
+    "why": "Cervical cancer is largely preventable when precancerous changes are found early. AI-assisted cytology helps bring speed and consistency to expert review."
+  },
+  {
+    "num": 6,
+    "title": "Development of a Machine Learning Model for Predicting the Underlying Cause of Pancytopenia Using Routine Hematological and Biochemical Parameters",
+    "pi": "Pathology PG",
+    "status": "Research Study",
+    "domain": "Hematopathology & Clinical ML",
+    "accent": "#A64B58",
+    "image": "assets/images/project_06.jpg",
+    "modality": "CBC & Biochemical Lab Data",
+    "tagline": "Connecting routine blood panel clues into smarter, earlier diagnostic pathways.",
+    "step1": {
+      "title": "Routine Lab Panels",
+      "desc": "Complete blood count indices and standard biochemical laboratory markers."
+    },
+    "step2": {
+      "title": "Multivariate ML Engine",
+      "desc": "Learns non-linear patterns distinguishing nutritional, marrow, or systemic causes."
+    },
+    "step3": {
+      "title": "Diagnostic Prioritization",
+      "desc": "Assists clinicians in prioritizing targeted confirmatory investigations."
+    },
+    "impact": [
+      "Leverages affordable, widely available routine laboratory tests",
+      "Supports faster narrowing of complex differential diagnoses",
+      "Helps reduce unnecessary invasive testing during workup"
+    ],
+    "why": "Pancytopenia has many possible causes—from treatable deficiencies to marrow disorders. Machine learning helps highlight the most likely direction sooner."
+  },
+  {
+    "num": 7,
+    "title": "OSCC Classification (Oral Cancer)",
+    "pi": "Pathology PG",
+    "status": "Research Study",
+    "domain": "Oncopathology & Digital Slides",
+    "accent": "#0E7F8C",
+    "image": "assets/images/project_07.jpg",
+    "modality": "Histopathology Images",
+    "tagline": "Precision pattern analysis for faster, more reproducible oral cancer classification.",
+    "step1": {
+      "title": "Tissue Slide Capture",
+      "desc": "High-resolution microscopy patches from oral squamous tissue samples."
+    },
+    "step2": {
+      "title": "Cellular AI Classifier",
+      "desc": "Evaluates cellular symmetry, architecture, and morphological patterns."
+    },
+    "step3": {
+      "title": "Classification Support",
+      "desc": "Assists pathologists with structured oral cancer category prediction."
+    },
+    "impact": [
+      "Addresses a high-burden cancer region with digital innovation",
+      "Improves objectivity and consistency in histological review",
+      "Scalable foundation for tele-pathology decision support"
+    ],
+    "why": "Oral squamous cell carcinoma remains a major health challenge. Consistent AI-assisted classification supports confident, timely treatment planning."
+  },
+  {
+    "num": 8,
+    "title": "Breast Cancer Grading AI Model",
+    "pi": "Pathology PG",
+    "status": "Research Study",
+    "domain": "Breast Oncopathology",
+    "accent": "#B85E70",
+    "image": "assets/images/project_08.jpg",
+    "modality": "Histopathology Slides",
+    "tagline": "Supporting accurate tumour grading to help personalize every patient's care journey.",
+    "step1": {
+      "title": "Pathology Slide Input",
+      "desc": "Digitized breast biopsy microscopy fields prepared for architectural review."
+    },
+    "step2": {
+      "title": "Layered Grading AI",
+      "desc": "Examines structural organization and nuclear features across grading tiers."
+    },
+    "step3": {
+      "title": "Consistent Grade Aid",
+      "desc": "Offers reproducible grading insights to complement specialist judgment."
+    },
+    "impact": [
+      "Helps reduce inter-observer variability in histopathological grading",
+      "Supports prognosis assessment and personalized therapy choices",
+      "Demonstrates responsible human-in-the-loop pathology AI"
+    ],
+    "why": "Accurate breast cancer grading directly guides treatment intensity. AI acts as a calm, consistent partner alongside the diagnosing pathologist."
+  },
+  {
+    "num": 9,
+    "title": "Multimodal Artificial Intelligence-Assisted Hemoglobinopathy Triage",
+    "pi": "ICMR (Applied)",
+    "status": "ICMR Applied",
+    "domain": "Hematology & Public Health",
+    "accent": "#A6454E",
+    "image": "assets/images/project_09.jpg",
+    "modality": "Multimodal Lab & Clinical Data",
+    "tagline": "Uniting blood metrics and clinical profiles to scale rapid hemoglobinopathy screening.",
+    "step1": {
+      "title": "Multimodal Inputs",
+      "desc": "Integrates hematological indices, screening curves, and patient profile data."
+    },
+    "step2": {
+      "title": "Fusion Triage AI",
+      "desc": "Combines complementary evidence streams for sharper carrier/trait detection."
+    },
+    "step3": {
+      "title": "Streamlined Referral",
+      "desc": "Directs high-priority cases swiftly toward confirmatory testing and care."
+    },
+    "impact": [
+      "Supports national-scale genetic blood disorder screening initiatives",
+      "Improves triage efficiency across resource-limited care settings",
+      "Enables earlier counselling, prevention, and targeted management"
+    ],
+    "why": "Inherited hemoglobin disorders like thalassemia and sickle cell disease benefit immensely from early, scalable triage that connects families to timely care."
+  },
+  {
+    "num": 10,
+    "title": "AI-Assisted e-OCSR Web Platform for Oral Cancer Risk Stratification Using Multimodal Clinical Data and Close-Up Oral Lesion Images",
+    "pi": "ICMR (Applied)",
+    "status": "ICMR Applied",
+    "domain": "Digital Health & Community Oncology",
+    "accent": "#0C7E82",
+    "image": "assets/images/project_10.jpg",
+    "modality": "Web App • Images + Clinical Data",
+    "tagline": "Bringing accessible oral cancer risk stratification straight to point-of-care clinics.",
+    "step1": {
+      "title": "Photo + Risk Profile",
+      "desc": "Close-up oral lesion photo paired with structured habit and symptom history."
+    },
+    "step2": {
+      "title": "e-OCSR Multimodal AI",
+      "desc": "Cloud/web platform fuses visual lesion cues with clinical risk factors."
+    },
+    "step3": {
+      "title": "Risk Stratification",
+      "desc": "Produces clear low/intermediate/high priority guidance for referral."
+    },
+    "impact": [
+      "Designed as an accessible, browser-based community screening tool",
+      "Combines clinical context with visual inspection for stronger triage",
+      "Bridges primary healthcare centers with specialist oncology teams"
+    ],
+    "why": "Reaching oral lesions early saves lives and preserves quality of life. A simple web platform puts intelligent risk stratification where patients first seek care."
+  },
+  {
+    "num": 11,
+    "title": "AI-Based PASI Scoring",
+    "pi": "Senior Resident",
+    "status": "Clinical Innovation",
+    "domain": "Dermatology & Computer Vision",
+    "accent": "#2E7D8C",
+    "image": "assets/images/project_11.jpg",
+    "modality": "Dermatology Surface Imaging",
+    "tagline": "Objective, repeatable psoriasis severity tracking for clearer treatment progress.",
+    "step1": {
+      "title": "Standardized Imaging",
+      "desc": "Consistent clinical surface mapping capturing affected skin regions."
+    },
+    "step2": {
+      "title": "Vision-Based Scoring",
+      "desc": "Quantifies area coverage and severity patterns for PASI estimation."
+    },
+    "step3": {
+      "title": "Progress Tracking",
+      "desc": "Produces comparable scores across visits to track therapy response."
+    },
+    "impact": [
+      "Minimizes subjective variation in manual PASI estimation",
+      "Saves clinician consultation time during busy dermatology clinics",
+      "Gives patients clear, measurable evidence of treatment improvement"
+    ],
+    "why": "Measuring psoriasis severity consistently helps doctors adjust therapies precisely. Computer vision turns a time-consuming manual score into a repeatable aid."
+  },
+  {
+    "num": 12,
+    "title": "AI-Based LUS Scoring",
+    "pi": "Completed Project",
+    "status": "Completed",
+    "domain": "Critical Care & Point-of-Care Ultrasound",
+    "accent": "#0B8778",
+    "image": "assets/images/project_12.jpg",
+    "modality": "Lung Ultrasound Loops",
+    "tagline": "Completed milestone—bringing rapid, radiation-free lung aeration scoring to the bedside.",
+    "step1": {
+      "title": "Bedside Ultrasound",
+      "desc": "Point-of-care lung ultrasound sweeps capturing A-lines and B-line artifacts."
+    },
+    "step2": {
+      "title": "Automated LUS AI",
+      "desc": "Detects pleural and acoustic signatures to quantify aeration patterns."
+    },
+    "step3": {
+      "title": "Instant Bedside Score",
+      "desc": "Generates structured lung ultrasound scoring for critical care tracking."
+    },
+    "impact": [
+      "Radiation-free, bedside-ready respiratory assessment support",
+      "Promotes standardized scoring across emergency and ICU shifts",
+      "Demonstrates successful end-to-end completion from concept to model"
+    ],
+    "why": "In critical care, rapid repeatable lung assessment guides oxygen and ventilation decisions. This completed project showcases bedside AI in action."
+  },
+  {
+    "num": 13,
+    "title": "AI-Based Tumour Region Detection and Area Calculator",
+    "pi": "Completed Project",
+    "status": "Completed",
+    "domain": "Medical Imaging & Segmentation",
+    "accent": "#0F7B88",
+    "image": "assets/images/project_13.jpg",
+    "modality": "Diagnostic Imaging Segmentation",
+    "tagline": "Completed milestone—automated region delineation paired with instant geometric measurement.",
+    "step1": {
+      "title": "Diagnostic Scan Input",
+      "desc": "Medical imaging slice prepared for automated focal-region inspection."
+    },
+    "step2": {
+      "title": "Boundary Segmentation",
+      "desc": "AI traces precise contour boundaries isolating the target region."
+    },
+    "step3": {
+      "title": "Area Quantification",
+      "desc": "Calculates accurate region area to aid reporting and longitudinal tracking."
+    },
+    "impact": [
+      "Streamlines repetitive manual tracing and measurement tasks",
+      "Provides consistent quantitative tracking across follow-up scans",
+      "Completed working tool highlighting practical clinical AI utility"
+    ],
+    "why": "Accurate lesion measurement underpins treatment-response evaluation. Automated detection and area calculation deliver speed, clarity, and reproducibility."
+  },
+  {
+    "num": 14,
+    "title": "Pneumonia Detection Using X-Ray",
+    "pi": "Completed Project",
+    "status": "Completed",
+    "domain": "Chest Radiology & Deep Learning",
+    "accent": "#0A748F",
+    "image": "assets/images/project_14.jpg",
+    "modality": "Chest Radiograph (CXR)",
+    "tagline": "Completed milestone—intelligent chest X-ray screening with visual attention guidance.",
+    "step1": {
+      "title": "Chest X-Ray Input",
+      "desc": "Standard frontal chest radiograph acquired in outpatient or acute settings."
+    },
+    "step2": {
+      "title": "Vision AI + Heatmap",
+      "desc": "Detects pneumonia-associated patterns and highlights regions of attention."
+    },
+    "step3": {
+      "title": "Rapid Triage Support",
+      "desc": "Prioritizes suspicious studies for prompt clinician confirmation."
+    },
+    "impact": [
+      "Fast, explainable visual attention cues build clinical trust",
+      "Helps triage urgent respiratory cases during high-volume periods",
+      "Completed flagship showcase of medical imaging AI"
+    ],
+    "why": "Timely pneumonia recognition saves lives across all age groups. Explainable AI heatmaps help teams spot subtle opacities quickly and confidently."
+  }
+];
+
+    // Hydrate optional video & photo gallery links
+    if (MEDIA_CONFIG.promoVideoEmbedUrl) {
+      const vf = document.getElementById("videoFrame");
+      vf.innerHTML = `<iframe src="${MEDIA_CONFIG.promoVideoEmbedUrl}" title="AIMS & DH Promo Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      vf.style.padding = "0";
+    }
+    if (MEDIA_CONFIG.photosAlbumUrl) {
+      const actions = document.getElementById("mediaActions");
+      const a = document.createElement("a");
+      a.className = "btn btn-primary";
+      a.href = MEDIA_CONFIG.photosAlbumUrl;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = "Open Photo Album";
+      actions.prepend(a);
+    }
+
+    // Filter state
+    const statuses = ["All", "Research Study", "ICMR Applied", "Clinical Innovation", "Completed"];
+    let activeStatus = "All";
+    let searchQuery = "";
+    let currentModalIdx = 0;
+
+    const filterChipsEl = document.getElementById("filterChips");
+    const gridEl = document.getElementById("projectsGrid");
+    const searchEl = document.getElementById("projectSearch");
+
+    function countByStatus(st) {
+      if (st === "All") return PROJECTS.length;
+      return PROJECTS.filter(p => p.status === st).length;
+    }
+
+    function renderChips() {
+      filterChipsEl.innerHTML = statuses.map(st => `
+        <button type="button" class="chip-btn ${activeStatus === st ? "active" : ""}" data-status="${st}">
+          ${st} (${countByStatus(st)})
+        </button>
+      `).join("");
+      filterChipsEl.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeStatus = btn.dataset.status;
+          renderChips();
+          renderProjects();
+        });
+      });
+    }
+
+    function statusClass(st) {
+      if (st === "Completed") return "completed";
+      if (st === "ICMR Applied") return "icmr";
+      if (st === "Clinical Innovation") return "innovation";
+      return "";
+    }
+
+    function esc(str) {
+      return String(str).replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    function getFiltered() {
+      const q = searchQuery.trim().toLowerCase();
+      return PROJECTS.filter(p => {
+        const matchStatus = activeStatus === "All" || p.status === activeStatus;
+        if (!matchStatus) return false;
+        if (!q) return true;
+        return [p.title, p.domain, p.modality, p.pi, p.tagline, p.status]
+          .some(v => String(v || "").toLowerCase().includes(q));
+      });
+    }
+
+    function renderProjects() {
+      const list = getFiltered();
+      if (!list.length) {
+        gridEl.innerHTML = `<div class="empty-state">No projects matched "<strong>${esc(searchQuery)}</strong>". Try clearing the filter or search term.</div>`;
+        return;
+      }
+      gridEl.innerHTML = list.map(p => `
+        <article class="proj-card" data-num="${p.num}" tabindex="0" role="button" aria-label="View details for ${esc(p.title)}">
+          <div class="proj-media">
+            <img src="${p.image}" alt="${esc(p.title)}" loading="lazy" />
+            <span class="proj-num">#${String(p.num).padStart(2, "0")}</span>
+            <span class="status-pill ${statusClass(p.status)}">${esc(p.status)}</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-meta">${esc(p.domain)}</div>
+            <h3 class="proj-title">${esc(p.title)}</h3>
+            <p class="proj-tagline">${esc(p.tagline)}</p>
+            <div class="proj-foot">
+              <span class="modality-tag" title="${esc(p.modality)}">${esc(p.modality)}</span>
+              <span class="view-link">Details →</span>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      gridEl.querySelectorAll(".proj-card").forEach(card => {
+        const open = () => openModal(Number(card.dataset.num));
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+        });
+      });
+    }
+
+    searchEl.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderProjects();
+    });
+
+    // Modal logic
+    const backdrop = document.getElementById("modalBackdrop");
+    const modalClose = document.getElementById("modalClose");
+    const prevBtn = document.getElementById("prevProjBtn");
+    const nextBtn = document.getElementById("nextProjBtn");
+
+    function openModal(projectNum) {
+      const idx = PROJECTS.findIndex(p => p.num === projectNum);
+      if (idx < 0) return;
+      currentModalIdx = idx;
+      const p = PROJECTS[idx];
+
+      document.getElementById("modalImg").src = p.image;
+      document.getElementById("modalImg").alt = p.title;
+      document.getElementById("modalBadges").innerHTML = `
+        <span class="modal-badge" style="background:#0B1F3A;color:#F3CF6A;">Project #${String(p.num).padStart(2, "0")}</span>
+        <span class="modal-badge">${esc(p.status)}</span>
+        <span class="modal-badge" style="background:#EBF7F6;color:#0E8C88;">${esc(p.domain)}</span>
+        <span class="modal-badge">${esc(p.modality)}</span>
+      `;
+      document.getElementById("modalTitle").textContent = p.title;
+      document.getElementById("modalTagline").textContent = p.tagline;
+      document.getElementById("modalSteps").innerHTML = [p.step1, p.step2, p.step3].map((s, i) => `
+        <div class="step-box">
+          <small>Step 0${i + 1}</small>
+          <strong>${esc(s.title)}</strong>
+          <p>${esc(s.desc)}</p>
+        </div>
+      `).join("");
+      document.getElementById("modalImpact").innerHTML = p.impact.map(i => `<li>${esc(i)}</li>`).join("");
+      document.getElementById("modalWhy").innerHTML = `<strong>Why It Matters:</strong> ${esc(p.why)}`;
+
+      backdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+      document.getElementById("modalContent").scrollTop = 0;
+    }
+
+    function closeModal() {
+      backdrop.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    modalClose.addEventListener("click", closeModal);
+    backdrop.addEventListener("click", e => {
+      if (e.target === backdrop) closeModal();
+    });
+    document.addEventListener("keydown", e => {
+      if (!backdrop.classList.contains("open")) return;
+      if (e.key === "Escape") closeModal();
+      if (e.key === "ArrowLeft") openModal(PROJECTS[(currentModalIdx - 1 + PROJECTS.length) % PROJECTS.length].num);
+      if (e.key === "ArrowRight") openModal(PROJECTS[(currentModalIdx + 1) % PROJECTS.length].num);
+    });
+    prevBtn.addEventListener("click", () => openModal(PROJECTS[(currentModalIdx - 1 + PROJECTS.length) % PROJECTS.length].num));
+    nextBtn.addEventListener("click", () => openModal(PROJECTS[(currentModalIdx + 1) % PROJECTS.length].num));
+
+    renderChips();
+    renderProjects();
+  </script>
+</body>
+</html>
